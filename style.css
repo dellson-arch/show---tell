@@ -9,6 +9,19 @@ body,html {
   width: 100%;
 }
 
+@font-face {
+    font-family: 'Gallery Modern';
+    src: url(fonts/gallery-modern-regular.woff2);
+}
+@font-face {
+    font-family: 'Gallery light';
+    src: url(fonts/matter-light.woff2);
+}
+@font-face {
+    font-family: 'Gallery regular';
+    src: url(fonts/matter-regular.woff2);
+}
+
 main{
     height: 100%;
     width: 100%;
@@ -54,4 +67,111 @@ nav svg{
 
 .menu span:first-child {
   margin-bottom: 5px;
+}
+
+#text {
+  margin-top: 7rem;
+  margin-left: 3rem;
+}
+
+#text h1 {
+  font-size: 180px;
+  font-weight: 300;
+  font-family: 'Gallery light';
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #e5e5e5;
+  margin: 0;
+  line-height: 1;
+}
+
+#text span {
+  font-family: 'Gallery Modern';
+}
+
+
+.pill {
+ display: inline-flex;          /* use flex here */
+  align-items: center;           /* vertical center */
+  justify-content: center; 
+
+  margin-left:2px;
+
+  height: 160px;              /* <-- YOU CONTROL PILL HEIGHT HERE */
+  padding: 12px 60px;            /* horizontal spacing */
+
+  border: 1px solid #E0FD60;
+  border-radius: 999px;
+
+  color: #E0FD60;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+   transform: scaleX(1); 
+transition: transform 0.8s cubic-bezier(.34,1.6,.64,1),
+            color 0.3s ease;
+}
+
+/* Background layer */
+.pill::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+
+  background: #E0FD60;
+
+  transform: translateY(100%);
+  border-radius: 999px 999px 0 0;   /* VERY curved top */
+
+  transition: transform 0.7s cubic-bezier(.22,1,.36,1);
+  z-index: 0;
+}
+
+/* Background slides up */
+.pill:hover::before {
+  transform: translateY(0);
+  border-radius: 999px; 
+  transition: transform 0.7s cubic-bezier(.22,1,.36,1),
+            border-radius 0.4s ease;
+}
+
+/* Text wrapper */
+.pill-inner {
+  position: relative;
+  z-index: 1;
+  /* margin-bottom: 6px; */
+  display: flex;
+  flex-direction: column;
+
+  height: 140px;  
+
+ transition: transform 0.5s cubic-bezier(.22,1,.36,1);
+}
+
+/* Individual text */
+.pill-text {
+   height: 140px;  /* <-- controls text slide height */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transform: translateY(8px);
+}
+
+/* Text slide */
+.pill:hover .pill-inner {
+   transform: translateY(-100%);
+}
+
+/* Bounce effect */
+.pill:hover {
+  color: #000;
+  transform: scaleX(1.08);
+}
+
+.cursor {
+  display: inline-block;
 }
