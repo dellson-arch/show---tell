@@ -1,15 +1,15 @@
 gsap.registerPlugin(ScrollTrigger);
 
 const tl = gsap.timeline({
-   scrollTrigger: {
+  scrollTrigger: {
     trigger: "main",
     start: "top top",
-    end: "+=100%",
-    scrub: true,
-    pin: true
+    endTrigger: ".next",
+end: "top top",
+    scrub: 1.2,
+    pin: true,
   }
 });
-
 
 gsap.to(".bg-layer", {
   y: -450,
@@ -18,42 +18,21 @@ gsap.to(".bg-layer", {
     trigger: "main",
     start: "top top",
     end: "+=100%",
-       scrub: 0.5 
+    scrub: 0.5 
   }
 });
 
 tl.to(".hero-media", {
-  width: "75vw",
+  x: "-29vw",
+  y: "-20vh",          // 👈 reduced upward movement
+  width: "85vw",
   height: "55vh",
-  y: -120,                // 👈 this is the missing magic
   borderRadius: "30vh",
-  ease: "none"
+  ease: "none"         // 👈 smoother with scrub
 }, 0);
 
 tl.to("#text", {
-  y: -100,
-  opacity: 0,
+  y: -400,             // 👈 less aggressive
+  opacity: 0.5,
   ease: "none"
 }, 0);
-
-
-// tl.to(".bg-layer", {
-//   y: -500,
-//   ease: "none",
-//   scrollTrigger: {
-//     trigger: "main",
-//     start: "top top",
-//     end: "+=100%",
-//     scrub: 0.2
-//   }
-// });
-// tl.to("main", {
-//   y: -200,  // background moves faster upward
-//   ease: "none",
-//   scrollTrigger: {
-//     trigger: "main",
-//     start: "top top",
-//     end: "+=100%",
-//     scrub: 0.3  // 👈 smaller value = faster reaction
-//   }
-// });
